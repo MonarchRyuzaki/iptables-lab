@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  server:
+    image: ubuntu:latest
+    container_name: iptables_server
+    # NET_ADMIN is critical! It allows us to modify iptables inside the container
+    # without affecting your main host machine's internet connection.
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      lab_net:
+        ipv4_address: 10.0.5.10
+    # Keep the container running in the background
+    command: sleep infinity
+
+  client:
+    image: ubuntu:latest
+    container_name: iptables_client
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      lab_net:
+        ipv4_address: 10.0.5.20
+    command: sleep infinity
+
+networks:
+  lab_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.5.0/24
