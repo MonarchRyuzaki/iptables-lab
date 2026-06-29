@@ -12,6 +12,9 @@ This lab spins up an isolated server and client environment where you can safely
 ## Quick Start
 
 1. Clone the repository.
+   ```bash
+   git clone https://github.com/MonarchRyuzaki/iptables-lab
+   ```
 2. Make the setup script executable:
    ```bash
    chmod +x setup.sh
